@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <!-- Hex fill gradient (light version — for white backgrounds) -->
+    <linearGradient id="hexFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#EAF6FF"/>
+      <stop offset="100%" stop-color="#D0EEF8"/>
+    </linearGradient>
+
+    <!-- I-bar gradient -->
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#0077AA"/>
+      <stop offset="100%" stop-color="#00C8E8"/>
+    </linearGradient>
+
+    <!-- Stem gradient -->
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#003D6B"/>
+      <stop offset="100%" stop-color="#005A8A"/>
+    </linearGradient>
+
+    <!-- Outer ring glow filter -->
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Node glow -->
+    <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- ── Outer hexagonal frame ── -->
+  <!-- Hex points: center 200,200 — radius 185 -->
+  <polygon
+    points="200,15 375,107.5 375,292.5 200,385 25,292.5 25,107.5"
+    fill="url(#hexFill)"
+    stroke="#0C2A4A"
+    stroke-width="5"
+    filter="url(#glow)"
+  />
+
+  <!-- ── Inner hex ring (thinner accent) ── -->
+  <polygon
+    points="200,38 352,120.5 352,279.5 200,362 48,279.5 48,120.5"
+    fill="none"
+    stroke="#0077AA"
+    stroke-width="1.8"
+    opacity="0.45"
+  />
+
+  <!-- ── Circuit lines from center to vertices (ultra-subtle) ── -->
+  <g stroke="#0077AA" stroke-width="1" opacity="0.12">
+    <line x1="200" y1="200" x2="200" y2="38"/>
+    <line x1="200" y1="200" x2="352" y2="120.5"/>
+    <line x1="200" y1="200" x2="352" y2="279.5"/>
+    <line x1="200" y1="200" x2="200" y2="362"/>
+    <line x1="200" y1="200" x2="48"  y2="279.5"/>
+    <line x1="200" y1="200" x2="48"  y2="120.5"/>
+  </g>
+
+  <!-- ── Node dots at each hex vertex ── -->
+  <g filter="url(#nodeGlow)">
+    <circle cx="200" cy="15"    r="7"  fill="#00C8E8"/>
+    <circle cx="375" cy="107.5" r="7"  fill="#00C8E8"/>
+    <circle cx="375" cy="292.5" r="7"  fill="#00C8E8"/>
+    <circle cx="200" cy="385"   r="7"  fill="#00C8E8"/>
+    <circle cx="25"  cy="292.5" r="7"  fill="#00C8E8"/>
+    <circle cx="25"  cy="107.5" r="7"  fill="#00C8E8"/>
+  </g>
+
+  <!-- ── Mid-edge tick marks ── -->
+  <g stroke="#0077AA" stroke-width="2" opacity="0.3">
+    <!-- top-right edge midpoint tick -->
+    <line x1="283" y1="55"  x2="291" y2="69"/>
+    <!-- bottom-right edge midpoint tick -->
+    <line x1="283" y1="345" x2="291" y2="331"/>
+    <!-- bottom edge midpoint tick -->
+    <line x1="113" y1="345" x2="109" y2="331"/>
+    <!-- top-left edge midpoint tick -->
+    <line x1="113" y1="55"  x2="109" y2="69"/>
+  </g>
+
+  <!-- ── Main letterform: "I" (INTECH) ── -->
+  <!-- Top horizontal bar -->
+  <rect x="136" y="120" width="128" height="28" rx="7" fill="url(#barGrad)"/>
+  <!-- Vertical stem -->
+  <rect x="184" y="148" width="32" height="104" rx="5" fill="url(#stemGrad)"/>
+  <!-- Bottom horizontal bar -->
+  <rect x="136" y="252" width="128" height="28" rx="7" fill="url(#barGrad)"/>
+
+  <!-- ── Small accent squares on stem corners ── -->
+  <rect x="184" y="148" width="8" height="8" rx="2" fill="#00C8E8" opacity="0.7"/>
+  <rect x="208" y="148" width="8" height="8" rx="2" fill="#00C8E8" opacity="0.7"/>
+  <rect x="184" y="244" width="8" height="8" rx="2" fill="#00C8E8" opacity="0.7"/>
+  <rect x="208" y="244" width="8" height="8" rx="2" fill="#00C8E8" opacity="0.7"/>
+
+  <!-- ── Center node ── -->
+  <circle cx="200" cy="200" r="5" fill="#00C8E8" opacity="0.5" filter="url(#nodeGlow)"/>
+
+</svg>
