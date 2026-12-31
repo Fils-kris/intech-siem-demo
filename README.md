@@ -38,7 +38,7 @@ flowchart LR
 
 La version de démonstration de l'interface, déjà compilée. L'interface est réelle, les événements sont fictifs et aucune machine n'est connectée. À ouvrir de préférence sur ordinateur.
 
-Le code source et le serveur ne sont pas publiés ici. Ce dépôt ne contient ni base de données, ni clé, ni donnée d'utilisateur.
+Le code source est dans le dépôt [intech-siem](https://github.com/Fils-kris/intech-siem). Ce dépôt ne contient ni base de données, ni clé, ni donnée d'utilisateur.
 
 ## Lancer en local
 
